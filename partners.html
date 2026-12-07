@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Creator partners · The Becoming Co.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="partners">
+<main>
+<div class="wrap hero">
+  <div>
+    <span class="eyebrow">Creator partner programme</span>
+    <h1>Recommend it. <em>Keep half.</em></h1>
+    <p class="lead">You have an audience that wants to get organised, build better habits and feel in control of money. We have the product, the store and the marketing engine. Every sale through your link: 50% of the net revenue is yours.</p>
+    <div class="actions"><a class="btn" href="#apply">Apply in 1 minute</a><a class="btn ghost" href="shop.html?ref=demo.creator">See your shop link in action</a></div>
+  </div>
+  <div class="calc" id="calc">
+    <span class="eyebrow" style="color:#D9C29A">Earnings estimate</span>
+    <label>Followers who see your posts <b id="fv" style="color:#fff"></b></label><input id="followers" type="range" min="5000" max="200000" step="5000" value="20000">
+    <label>Buy-rate <b id="cv" style="color:#fff"></b></label><input id="conv" type="range" min="0.1" max="2" step="0.1" value="0.3">
+    <label>Product <b id="pv" style="color:#fff"></b></label><input id="price" type="range" min="27" max="47" step="10" value="37">
+    <p style="margin-top:20px;color:#CFC6B8;font-size:14px"><span id="sales"></span> sales → your 50% share</p>
+    <div class="out"></div>
+    <p class="fine" style="color:#9F968A">Illustration only. After ~5% + $0.50 platform fee per sale.</p>
+  </div>
+</div>
+<section style="padding-top:20px"><div class="wrap">
+  <div class="steps">
+    <div class="step"><div class="n">1</div><h3 style="font-size:22px">Apply</h3><p class="fine" style="font-size:14px">Tell us your handle and niche. Productivity, money, wellbeing and student creators welcome.</p></div>
+    <div class="step"><div class="n">2</div><h3 style="font-size:22px">Get your link</h3><p class="fine" style="font-size:14px">A personal link and code. Sales are tracked automatically by the platform.</p></div>
+    <div class="step"><div class="n">3</div><h3 style="font-size:22px">Share</h3><p class="fine" style="font-size:14px">Use our ready-made posts, stories and reels, or make your own. Always mark as #ad.</p></div>
+    <div class="step"><div class="n">4</div><h3 style="font-size:22px">Get paid</h3><p class="fine" style="font-size:14px">50% profit share paid out monthly. We can also boost your best post with paid ads (Partnership ads).</p></div>
+  </div>
+</div></section>
+<section id="apply" style="background:var(--paper);border-top:1px solid var(--line)"><div class="wrap grid2">
+  <div><h2>What we do for <em>you</em></h2>
+    <ul class="checklist"><li>Product design &amp; updates (EN, ES coming)</li><li>Store, checkout, taxes, delivery &amp; support</li><li>Email follow-ups to everyone who clicks your link</li><li>Paid ads that boost your content, at our cost</li><li>Monthly sales dashboard</li></ul></div>
+  <form id="apply-form" class="form-card">
+    <h3>Apply to partner</h3>
+    <label>Instagram / TikTok handle</label><input id="handle" placeholder="@yourname" required>
+    <label>Followers</label><select><option>5k–20k</option><option>20k–100k</option><option>100k+</option></select>
+    <label>Niche</label><select><option>Productivity</option><option>Money &amp; budgeting</option><option>Wellbeing &amp; habits</option><option>Student life</option></select>
+    <button class="btn" style="width:100%;margin-top:20px" type="submit">Get my partner link</button>
+    <div id="apply-done" style="display:none;margin-top:16px" class="bonus">Your demo link: <a id="apply-link" href="#"></a></div>
+  </form>
+</div></section>
+</main>
+<script src="js/main.js"></script>
+</body>
+</html>

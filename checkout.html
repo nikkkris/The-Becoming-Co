@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Checkout · The Becoming Co.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="shop">
+<main>
+<form id="checkout" class="checkout">
+  <div>
+    <div class="demo-note"><b>Prototype checkout.</b> In production this page is hosted by a merchant-of-record platform (e.g. Lemon Squeezy or Gumroad). It collects card details securely, charges VAT/sales tax, delivers the file and pays the creator's 50% automatically. Never enter real card data here.</div>
+    <h2 style="font-size:40px;margin-bottom:10px">Checkout</h2>
+    <label>Email for your download</label><input type="email" required placeholder="you@example.com">
+    <label>Card number</label><input inputmode="numeric" placeholder="4242 4242 4242 4242 (test)" required>
+    <div class="row"><div><label>Expiry</label><input placeholder="12 / 28" required></div><div><label>CVC</label><input placeholder="123" required></div></div>
+    <label>Country</label><select><option>United States</option><option>Spain</option><option>Mexico</option><option>United Kingdom</option><option>Other</option></select>
+    <button class="btn" type="submit" style="width:100%;margin-top:22px">Pay <span data-item-price></span></button>
+    <p class="fine">Powered by [merchant of record] · Secure payment · Instant download</p>
+  </div>
+  <div class="summary">
+    <h3 style="font-size:26px;margin-bottom:12px">Order summary</h3>
+    <div class="line"><span data-item-name></span><span data-item-price></span></div>
+    <div class="line"><span>Sales tax / VAT</span><span>calculated by platform</span></div>
+    <div class="line" id="ref-line" style="display:none;color:var(--brown)"><span></span><span></span></div>
+    <div class="line total"><span>Total</span><span data-item-price></span></div>
+  </div>
+</form>
+</main>
+<script src="js/main.js"></script>
+</body>
+</html>
