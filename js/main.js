@@ -34,7 +34,7 @@
   footer.className = "site";
   footer.innerHTML = `<div class="wrap">
       <div><h4>The <em>Becoming</em> Co.</h4><p>Become who you choose to be. Planners, habit trackers and small daily systems for the person you're becoming.</p>
-      <p style="margin-top:12px">@thebecomingco · Instagram · Pinterest</p></div>
+      <p style="margin-top:12px">@thebecomingcoproject · Instagram · Pinterest</p></div>
       <div><h4>Explore</h4>${links.slice(1).map(([h, t]) => `<a href="${h}">${t}</a>`).join("")}</div>
       <div><h4>Company</h4><a href="#">About</a><a href="#">Privacy policy</a><a href="#">Terms & refunds</a><a href="#">Contact</a></div>
     </div>
