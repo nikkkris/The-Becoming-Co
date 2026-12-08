@@ -10,3 +10,8 @@ Prototype for the Opinodo Build Challenge (Dec 2026). Plain HTML/CSS/JS, no buil
 - `partners.html` – earnings calculator + partner link generator
 
 All forms, payments and ad slots are placeholders. No real data, no API keys.
+
+## Adding a new Instagram post to the site
+1. Export the slides as JPG (1080×1350) and upload them to `assets/ig/` (e.g. `p7-1.jpg`, `p7-2.jpg`…).
+2. Open `js/posts.js` and add a new entry at the top (id, title, slides, caption, url).
+3. Commit — Cloudflare publishes it automatically. It appears on the home page and the Instagram page.

@@ -133,6 +133,47 @@
     box.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }));
 
+
+  // ---------- Instagram feed + carousel viewer (data in js/posts.js) ----------
+  const posts = window.POSTS || [];
+  const renderFeed = (el, list) => {
+    el.innerHTML = list.map((p) => `<a data-id="${p.id}" href="instagram.html#${p.id}"><img loading="lazy" src="assets/ig/${p.slides[0]}" alt="${p.title.replace(/<[^>]+>/g, "")}"><span class="count">1/${p.slides.length}</span></a>`).join("");
+  };
+  const feed = document.querySelector("#feed"), feedHome = document.querySelector("#feed-home");
+  if (feedHome) renderFeed(feedHome, posts.slice(0, 6));
+  if (feed) {
+    renderFeed(feed, posts);
+    const pc = document.querySelector("#post-count"); if (pc) pc.textContent = posts.length;
+    const v = document.createElement("div");
+    v.className = "viewer";
+    v.innerHTML = `<button class="close" aria-label="Close">×</button><div class="box"><div><div class="stage"><img><button class="nav prev">‹</button><button class="nav next">›</button></div><div class="dots"></div></div><div><b>thebecomingcoproject</b><p class="cap" style="margin-top:10px"></p><p class="ig-link" style="margin-top:16px"></p></div></div>`;
+    document.body.append(v);
+    let cur = null, idx = 0;
+    const show = () => {
+      v.querySelector(".stage img").src = "assets/ig/" + cur.slides[idx];
+      v.querySelector(".dots").innerHTML = cur.slides.map((_, i) => `<i class="${i === idx ? "on" : ""}"></i>`).join("");
+      v.querySelector(".prev").style.visibility = idx ? "visible" : "hidden";
+      v.querySelector(".next").style.visibility = idx < cur.slides.length - 1 ? "visible" : "hidden";
+    };
+    const open = (id) => {
+      cur = posts.find((p) => p.id === id); if (!cur) return;
+      idx = 0; v.querySelector(".cap").textContent = cur.caption;
+      v.querySelector(".ig-link").innerHTML = cur.url ? `<a class="btn small" href="${cur.url}" target="_blank" rel="noopener">View on Instagram</a>` : "";
+      show(); v.classList.add("open");
+    };
+    feed.addEventListener("click", (e) => { const a = e.target.closest("a"); if (!a) return; e.preventDefault(); history.replaceState(null, "", "#" + a.dataset.id); open(a.dataset.id); });
+    v.querySelector(".prev").onclick = () => { idx--; show(); };
+    v.querySelector(".next").onclick = () => { idx++; show(); };
+    v.querySelector(".close").onclick = () => { v.classList.remove("open"); history.replaceState(null, "", location.pathname); };
+    document.addEventListener("keydown", (e) => {
+      if (!v.classList.contains("open")) return;
+      if (e.key === "ArrowRight" && idx < cur.slides.length - 1) { idx++; show(); }
+      if (e.key === "ArrowLeft" && idx > 0) { idx--; show(); }
+      if (e.key === "Escape") v.querySelector(".close").click();
+    });
+    if (location.hash) open(location.hash.slice(1));
+  }
+
   function sessionStorageSafe(k, v) {
     try { if (v === undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k, v); } catch (e) { return null; }
   }
