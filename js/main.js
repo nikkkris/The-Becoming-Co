@@ -105,7 +105,7 @@
     const upd = () => {
       const sales = Math.round(+f.value * (+c.value / 100));
       const price = +p.value;
-      const net = price - (price * 0.05 + 0.5); // approx. platform fee 5% + $0.50
+      const net = price - (price * 0.129 + 0.8); // Gumroad: 10% + $0.50 + card 2.9% + $0.30
       const creator = sales * net * 0.5;
       calc.querySelector("#fv").textContent = (+f.value).toLocaleString("en-US");
       calc.querySelector("#cv").textContent = (+c.value).toFixed(1) + "%";
