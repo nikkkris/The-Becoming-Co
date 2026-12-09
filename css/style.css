@@ -3,7 +3,7 @@
 /* The Becoming Co. — prototype styles */
 :root{
   --cream:#FAF8F5; --paper:#FFFFFF; --ink:#1E1E1E; --muted:#8A8580;
-  --line:#ECE8E2; --brown:#A08C78; --sage:#9AA595; --wine:#C9A9A0; --butter:#F3EFE9;
+  --line:#ECE8E2; --brown:#653A26; --sage:#9AA595; --wine:#C9A9A0; --butter:#F6E7E3; --blush:#EDD3CE;
   --serif:"Instrument Serif", Georgia, serif; --sans:"Inter", system-ui, sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -28,9 +28,9 @@ nav.main a:hover,nav.main a.active{color:var(--ink)}
 .menu-btn{display:none;background:none;border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:14px}
 
 /* buttons */
-.btn{display:inline-block;background:var(--ink);color:var(--paper);text-decoration:none;border:none;border-radius:999px;padding:13px 26px;font-size:15px;font-family:var(--sans);cursor:pointer;transition:transform .15s,background .15s}
-.btn:hover{background:#000;transform:translateY(-1px)}
-.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.btn{display:inline-block;background:var(--brown);color:var(--paper);text-decoration:none;border:none;border-radius:999px;padding:13px 26px;font-size:15px;font-family:var(--sans);cursor:pointer;transition:transform .15s,background .15s}
+.btn:hover{background:#4E2C1D;transform:translateY(-1px)}
+.btn.ghost{background:transparent;color:var(--brown);border:1px solid var(--brown)}
 .btn.small{padding:9px 18px;font-size:14px}
 
 /* type */
@@ -52,16 +52,16 @@ section{padding:80px 0}
 
 /* "photo" blocks — gradient stand-ins for lifestyle photography */
 .ph{border-radius:4px;position:relative;overflow:hidden;min-height:160px}
-.ph::after{content:"";position:absolute;inset:0;opacity:.06;mix-blend-mode:multiply;
+.ph::after{content:"";position:absolute;inset:0;opacity:0;mix-blend-mode:multiply;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
-.ph-coffee{background:radial-gradient(circle at 60% 45%,#E6D5C3 0 17%,#CDB8A2 18% 21%,transparent 22%),linear-gradient(160deg,#F3EEE8,#E7DED3)}
-.ph-linen{background:linear-gradient(135deg,#FBF9F6 0%,#F0EAE2 60%,#E8E0D6 100%)}
-.ph-forest{background:linear-gradient(180deg,#EEF0EA 0%,#DCE1D6 60%,#CDD4C6 100%)}
-.ph-evening{background:radial-gradient(circle at 72% 30%,#FFFFFF 0 7%,transparent 8%),linear-gradient(180deg,#EDEFF1 0%,#E4E2DE 70%,#DCD5CC 100%)}
-.ph-wine{background:linear-gradient(150deg,#F6ECE8,#EBDAD3 70%,#E1CCC4)}
-.ph-paper{background:repeating-linear-gradient(0deg,#FFFFFF 0 26px,#F1EDE7 26px 27px),#FFFFFF}
-.ph-sky{background:linear-gradient(180deg,#EEF2F5 0%,#F3F0EB 70%,#ECE5DC 100%)}
-.ph-candle{background:radial-gradient(ellipse at 50% 40%,#FFFFFF 0 8%,#F5E9D6 9% 16%,transparent 34%),linear-gradient(180deg,#F4EFE8,#E9E1D7)}
+.ph-coffee{background:#EEE8E1 url(../assets/photos/two_lattes.jpg) center/cover no-repeat}
+.ph-linen{background:#EEE8E1 url(../assets/photos/planner_linen.jpg) center/cover no-repeat}
+.ph-forest{background:#EEE8E1 url(../assets/photos/pilates_legs.jpg) center/cover no-repeat}
+.ph-evening{background:#EEE8E1 url(../assets/photos/sunset_bridge.jpg) center/cover no-repeat}
+.ph-wine{background:#EEE8E1 url(../assets/photos/desk_dollar_peony.jpg) center/cover no-repeat}
+.ph-paper{background:#EEE8E1 url(../assets/photos/book_coffee_bed.jpg) center/cover no-repeat}
+.ph-sky{background:#EEE8E1 url(../assets/photos/window_seat.jpg) center/cover no-repeat}
+.ph-candle{background:#EEE8E1 url(../assets/photos/pink_cup_cozy.jpg) center/cover no-repeat}
 
 /* collage with note card (carousel-style) */
 .collage{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:6px;aspect-ratio:4/5;position:relative;box-shadow:0 24px 50px -32px rgba(30,30,30,.25)}
@@ -73,8 +73,8 @@ section{padding:80px 0}
 .bubble{position:absolute;left:14px;bottom:16px;background:rgba(251,248,243,.92);border-radius:16px;padding:8px 14px;font-size:13px}
 
 /* manifesto strip */
-.strip{background:var(--butter);color:var(--ink);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:26px 0;overflow:hidden}
-.strip p{font-family:var(--serif);font-style:italic;font-size:28px;white-space:nowrap;text-align:center}
+.strip{background:var(--blush);color:var(--ink);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:26px 0;overflow:hidden}
+.strip p{color:var(--brown);font-family:var(--serif);font-style:italic;font-size:28px;white-space:nowrap;text-align:center}
 
 /* cards */
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
@@ -138,7 +138,7 @@ input:focus,select:focus{outline:2px solid var(--ink);outline-offset:1px}
 .article h2{font-size:34px;margin:40px 0 12px}
 .article .cta-box{background:var(--butter);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:28px;margin:36px 0}
 .article .cta-box h3{color:var(--ink);margin-bottom:8px}
-.article .cta-box .btn{background:var(--ink);color:var(--paper);margin-top:12px}
+.article .cta-box .btn{background:var(--brown);color:var(--paper);margin-top:12px}
 .layout-side{display:grid;grid-template-columns:1fr 300px;gap:48px;max-width:1060px;margin:0 auto;padding:0 24px}
 .layout-side aside .sticky{position:sticky;top:96px}
 
@@ -160,7 +160,7 @@ input:focus,select:focus{outline:2px solid var(--ink);outline-offset:1px}
 .step{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:22px}
 .step .n{font-family:var(--serif);font-size:40px;font-style:italic;color:var(--brown)}
 .calc{background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:34px}
-.calc input[type=range]{padding:0;accent-color:var(--ink)}
+.calc input[type=range]{padding:0;accent-color:var(--brown)}
 .calc .out{font-family:var(--serif);font-size:56px;line-height:1;margin-top:10px}
 .calc label{color:var(--muted)}
 
@@ -190,7 +190,7 @@ footer.site a{display:block;text-decoration:none;margin:4px 0}
   footer.site .wrap{grid-template-columns:1fr}
   .numbered li{grid-template-columns:1fr}
   .layout-side aside{display:none}
-  .strip p{font-size:20px}
+  .strip p{color:var(--brown);font-size:20px}
 }
 
 /* instagram feed (real post images) */
